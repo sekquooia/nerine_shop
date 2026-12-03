@@ -1,0 +1,29 @@
+{% extends "base.html" %}
+
+{% block title %}Вход — Nerine{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-box">
+        <h2>Вход в аккаунт</h2>
+        
+        {% if error %}
+        <div class="error-message">{{ error }}</div>
+        {% endif %}
+        
+        <form method="post" action="/login">
+            <div class="form-group">
+                <label for="username">Логин</label>
+                <input type="text" id="username" name="username" required minlength="3" placeholder="Введите логин">
+            </div>
+            <div class="form-group">
+                <label for="password">Пароль</label>
+                <input type="password" id="password" name="password" required minlength="6" placeholder="Введите пароль">
+            </div>
+            <button type="submit" class="btn-black">Войти</button>
+        </form>
+        
+        <p class="auth-link">Нет аккаунта? <a href="/register">Зарегистрироваться</a></p>
+    </div>
+</section>
+{% endblock %}

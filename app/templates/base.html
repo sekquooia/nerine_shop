@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Nerine — Парфюмерия{% endblock %}</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+    <!-- Шапка сайта -->
+    <header class="header">
+        <div class="header-top">
+            <div class="logo">NR</div>
+            
+            <!-- Поисковая строка -->
+            <div style="flex: 1; max-width: 400px; margin: 0 40px;">
+                <form method="get" action="/" style="display: flex; width: 100%;">
+                    <input 
+                        type="text" 
+                        name="q" 
+                        placeholder="Поиск по каталогу..." 
+                        value="{{ request.query_params.get('q', '') }}"
+                        style="flex: 1; padding: 10px 15px; border: 1px solid #ddd; border-right: none; font-size: 13px; outline: none;"
+                    >
+                    <button type="submit" style="padding: 10px 20px; background: #000; color: #fff; border: none; cursor: pointer; font-size: 12px; text-transform: uppercase; font-weight: 500;">Найти</button>
+                </form>
+            </div>
+
+            <!-- Профиль и корзина -->
+            <div style="display: flex; gap: 25px; align-items: center; font-size: 14px;">
+                <a href="/profile" style="text-decoration: none; color: inherit;">Профиль</a>
+                <a href="/cart" style="position: relative; text-decoration: none; color: inherit;">
+                    Корзина
+                    {% if request.session.get('cart') %}
+                        <span style="background: #000; color: #fff; font-size: 10px; border-radius: 50%; padding: 2px 6px; position: absolute; top: -10px; right: -25px;">
+                            {{ request.session['cart'] | length }}
+                        </span>
+                    {% endif %}
+                </a>
+            </div>
+        </div>
+        
+        <!-- Навигация -->
+        <nav class="header-nav">
+            <a href="/">каталог</a>
+            <a href="/brands">бренды</a>
+            <a href="/stores">магазины</a>
+
+        </nav>
+        
+        <!-- Статус пользователя -->
+        <div class="user-status">
+            {% if user %}
+                <a href="/profile" style="font-weight:bold;">{{ user.display_name or user.username }}</a>
+                {% if user.is_admin %}
+                    | <a href="/admin">Админка</a>
+                {% endif %}
+                | <a href="/logout">Выйти</a>
+            {% else %}
+                <a href="/login">Войти</a> | <a href="/register">Регистрация</a>
+            {% endif %}
+        </div>
+    </header>
+
+    <!-- Основной контент -->
+    <main class="main-content">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <!-- Подвал -->
+    <footer class="footer">
+        <div class="footer-columns">
+            <div class="footer-col">
+                <h4>скачать приложение</h4>
+                <p>наведите камеру на QR-код</p>
+            </div>
+            <div class="footer-col">
+                <h4>о нас</h4>
+                <a href="#">политика обработки персональных данных</a>
+                <a href="#">документы сайта</a>
+                <a href="#">вакансии</a>
+                <a href="#">наши магазины</a>
+            </div>
+            <div class="footer-col">
+                <h4>клиентам</h4>
+                <a href="#">вопросы — ответы</a>
+                <a href="#">заказы и доставка</a>
+                <a href="#">возврат товара</a>
+                <a href="#">бонусная программа</a>
+            </div>
+            <div class="footer-col">
+                <h4>контакты</h4>
+                <a href="#">общие контакты</a>
+                <a href="#">отдел маркетинга и рекламы</a>
+                <a href="#">для предложений по ассортименту</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <span>8 800 770 70 21</span>
+            <span>WhatsApp | Telegram</span>
+        </div>
+    </footer>
+</body>
+</html>

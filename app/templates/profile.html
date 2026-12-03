@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+
+{% block title %}Личный кабинет — Nerine{% endblock %}
+
+{% block content %}
+<section class="auth-section">
+    <div class="auth-box" style="max-width: 600px;">
+        <h2>Личный кабинет</h2>
+        <p style="text-align: center; color: #888; margin-bottom: 30px;">Логин: <strong>{{ user.username }}</strong></p>
+
+        {% if success %}
+        <div style="background: #e6ffe6; color: #008000; padding: 15px; margin-bottom: 25px; font-size: 13px; border-left: 3px solid #008000;">
+            Данные успешно сохранены!
+        </div>
+        {% endif %}
+
+        <form method="post" action="/profile">
+            <div class="form-group">
+                <label>Имя (как к вам обращаться)</label>
+                <input type="text" name="display_name" value="{{ user.display_name or '' }}" placeholder="Иван Иванов">
+            </div>
+            <div class="form-group">
+                <label>Email</label>
+                <input type="email" name="email" value="{{ user.email or '' }}" placeholder="example@mail.ru">
+            </div>
+            <div class="form-group">
+                <label>Телефон</label>
+                <input type="text" name="phone" value="{{ user.phone or '' }}" placeholder="+7 (999) 123-45-67">
+            </div>
+            <div class="form-group">
+                <label>Адрес доставки</label>
+                <textarea name="address" rows="3" style="width:100%; padding:12px; border:1px solid #ddd; font-family:inherit; font-size:14px;" placeholder="г. Москва, ул. ...">{{ user.address or '' }}</textarea>
+            </div>
+            <button type="submit" class="btn-black" style="width: 100%;">Сохранить изменения</button>
+        </form>
+                <!-- История заказов -->
+        {% if orders %}
+        <div style="margin-top: 40px; border-top: 1px solid #eee; padding-top: 20px;">
+            <h3 style="font-weight: 400; margin-bottom: 15px;">Мои заказы</h3>
+            {% for order in orders %}
+            <div style="background: #f9f9f9; padding: 15px; margin-bottom: 10px; font-size: 14px;">
+                <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+                    <strong>Заказ #{{ order.id }}</strong>
+                    <span>{{ order.created_at }}</span>
+                </div>
+                <p>Сумма: {{ order.total_price }} ₽</p>
+                <p style="color: #888; font-size: 12px;">Адрес: {{ order.address }}</p>
+            </div>
+            {% endfor %}
+        </div>
+        {% endif %}
+    </div>
+</section>
+{% endblock %}

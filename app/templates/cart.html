@@ -1,0 +1,65 @@
+{% extends "base.html" %}
+
+{% block title %}Корзина — Nerine{% endblock %}
+
+{% block content %}
+<section class="cart-section" style="max-width: 1000px; margin: 60px auto; padding: 0 40px; min-height: 50vh;">
+    <h2 style="font-weight: 400; margin-bottom: 30px;">Корзина</h2>
+
+    {% if not cart_items %}
+        <div style="text-align: center; padding: 50px; background: #fff;">
+            <p style="margin-bottom: 20px; color: #666;">Ваша корзина пуста</p>
+            <a href="/" class="btn-black" style="width: auto; padding: 12px 30px;">Перейти в каталог</a>
+        </div>
+    {% else %}
+        <div style="background: #fff; padding: 20px;">
+            {% for item in cart_items %}
+            <div style="display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #eee; padding: 20px 0;">
+                <div style="display: flex; align-items: center; gap: 20px;">
+                    <img src="{{ item.product.image_url or '/static/images/placeholder.jpg' }}" alt="{{ item.product.name }}" style="width: 80px; height: 100px; object-fit: contain; background: #f9f9f9;">
+                    <div>
+                        <h3 style="font-size: 16px; font-weight: normal; margin-bottom: 5px;">{{ item.product.name }}</h3>
+                        <p style="color: #888; font-size: 13px;">{{ item.product.price }} ₽ / шт.</p>
+                    </div>
+                </div>
+                
+                <div style="display: flex; align-items: center; gap: 30px;">
+                    <!-- Управление количеством товара -->
+                    <div style="display: flex; align-items: center; gap: 10px;">
+                        <form method="post" action="/cart/update/{{ item.product.id }}">
+                            <input type="hidden" name="action" value="minus">
+                            <button type="submit" style="border: 1px solid #ddd; background: #fff; width: 30px; height: 30px; cursor: pointer;">−</button>
+                        </form>
+                        
+                        <span style="font-size: 16px; min-width: 20px; text-align: center;">{{ item.quantity }}</span>
+                        
+                        <form method="post" action="/cart/update/{{ item.product.id }}">
+                            <input type="hidden" name="action" value="plus">
+                            <button type="submit" style="border: 1px solid #ddd; background: #fff; width: 30px; height: 30px; cursor: pointer;">+</button>
+                        </form>
+                    </div>
+                    
+                    <!-- Итоговая цена и удаление -->
+                    <div style="text-align: right; min-width: 120px;">
+                        <p style="font-weight: bold; margin-bottom: 5px;">{{ item.item_total }} ₽</p>
+                        <form method="post" action="/cart/remove/{{ item.product.id }}">
+                            <button type="submit" style="border: none; background: none; color: #cc0000; font-size: 12px; cursor: pointer; text-decoration: underline;">Удалить</button>
+                        </form>
+                    </div>
+                </div>
+            </div>
+            {% endfor %}
+            
+            <!-- Итого и кнопка оплаты -->
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-top: 30px; padding-top: 20px; border-top: 2px solid #000;">
+                <h3 style="font-weight: normal; font-size: 20px;">Итого:</h3>
+                <h3 style="font-size: 24px;">{{ total_price }} ₽</h3>
+            </div>
+            
+            <div style="text-align: right; margin-top: 20px;">
+                <a href="/cart/checkout" class="btn-black" style="width: auto; padding: 15px 40px; display: inline-block;">Перейти к оформлению</a>
+            </div>
+        </div>
+    {% endif %}
+</section>
+{% endblock %}

@@ -1,0 +1,50 @@
+{% extends "base.html" %}
+
+{% block title %}Nerine — Каталог{% endblock %}
+
+{% block content %}
+<!-- Баннер -->
+<section class="banner" style="background-image: url('/static/images/brbanner.png'); background-size: cover; background-position: center; position: relative; min-height: 500px; display: flex; align-items: center; justify-content: flex-end; padding-right: 10%;">
+    
+    <!-- Текст для баннера -->
+    <div class="banner-content" style="position: relative; z-index: 2; max-width: 450px; text-align: left;">
+        <h1 style="margin-bottom: 20px; font-size: 52px; font-weight: 400; letter-spacing: -1px; color: #1a1a1a;">Banana Republic</h1>
+        <p style="margin-bottom: 30px; color: #333; line-height: 1.6; font-size: 16px;">проливной горный воздух<br>или букет свежих пионов</p>
+        <a href="/" class="btn-black" style="display: inline-block;">ПЕРЕЙТИ В КАТАЛОГ →</a>
+    </div>
+</section>
+
+<!-- Секция новинок и результата поиска -->
+<section class="products-section">
+    <h2>{% if search_query %}Результаты поиска по «{{ search_query }}»{% else %}Новинки{% endif %}</h2>
+    
+    {% if search_query %}
+        <p style="text-align: center; margin-bottom: 20px;">
+            <a href="/" style="text-decoration: underline; color: #000;">Сбросить поиск</a>
+        </p>
+    {% endif %}
+
+    <div class="products-grid">
+        {% for product in products %}
+        <div class="product-card">
+            <div class="product-image">
+                <img src="{{ product.image_url or '/static/images/placeholder.jpg' }}" alt="{{ product.name }}">
+            </div>
+            <div class="product-info">
+                <p class="product-type">{{ product.description }}</p>
+                <h3 class="product-name">{{ product.name }}</h3>
+                <p class="product-price">{{ product.price }} ₽</p>
+                
+                <form method="post" action="/cart/add/{{ product.id }}" style="margin-top: 10px;">
+                    <button type="submit" class="btn-black" style="width: 100%; padding: 10px; font-size: 12px;">В корзину</button>
+                </form>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+    
+    {% if not products %}
+    <p style="text-align: center; color: #888; padding: 40px;">По вашему запросу ничего не найдено.</p>
+    {% endif %}
+</section>
+{% endblock %}
